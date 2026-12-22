@@ -1,0 +1,85 @@
+/* Pop-up for [[references]] and the chapter-view chrome. */
+.ln-pop {
+  position: absolute; z-index: 9999; max-width: min(640px, 92vw); max-height: 60vh; overflow: auto;
+  padding: 12px 16px; border-radius: 8px; text-align: left;
+  background: #fff; color: #111; border: 1px solid #ccc; box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  font-family: "Latin Modern Roman", "CMU Serif", Georgia, serif; font-size: 17px; line-height: 1.45;
+}
+.nightMode .ln-pop, .night_mode .ln-pop { background: #2b2b2b; color: #eee; border-color: #555; }
+.ln-pop { padding-top: 0; }
+.ln-pop-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px;
+  margin: 0 -16px 8px; padding: 5px 8px 5px 16px; cursor: move; user-select: none;
+  background: inherit; border-bottom: 1px solid rgba(128,128,128,.25);
+  font: 12px -apple-system, Helvetica, sans-serif; color: #888; }
+.ln-pop-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+a.ln-pop-x { font-size: 18px; line-height: 1; padding: 0 4px; color: #888; text-decoration: none; cursor: pointer; }
+a.ln-pop-x:hover { color: #d33; }
+.ln-pop.ln-flash { box-shadow: 0 0 0 3px rgba(255, 214, 10, .6), 0 6px 24px rgba(0,0,0,.18); }
+.ln-pop details.ln-proof summary { cursor: pointer; font-style: italic; color: #666; }
+.ln-pop .ln-mynotes { font-size: 14px; }
+
+.ln-chapter { max-width: 820px; margin: 0 auto; padding: 0 20px 40vh; }
+.ln-bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  padding: 10px 0; background: var(--canvas, #fff); border-bottom: 1px solid #ddd;
+  font-family: -apple-system, Helvetica, sans-serif; font-size: 13px; }
+.ln-title { font-weight: 600; font-size: 15px; margin-right: auto; }
+.ln-toc { display: flex; gap: 14px; flex-wrap: wrap; padding: 8px 0 4px;
+  font-family: -apple-system, Helvetica, sans-serif; font-size: 13px; }
+.ln-toc a { color: #2a6db0; text-decoration: none; }
+h2.ln-sec { font-size: 24px; margin: 1.6em 0 .6em; scroll-margin-top: 56px; }
+.ln-entry { padding: 6px 10px; margin: 0 -10px 10px; border-radius: 6px; scroll-margin-top: 60px;
+  transition: background-color .6s; }
+.ln-chapter .ln-entry .ln-src { margin-top: .3em; opacity: 0; transition: opacity .15s; }
+.ln-chapter .ln-entry:hover .ln-src { opacity: 1; }
+.ln-flash { background: rgba(255, 214, 10, .28); }
+.hide-proofs .ln-chapter .ln-proof, .hide-mynotes .ln-chapter .ln-mynotes,
+.hide-remarks .ln-chapter .ln-remarks { display: none; }
+
+/* "uses … · used by …" line (backlinks) */
+.ln-links { font-family: -apple-system, Helvetica, sans-serif; font-size: 13px; color: #888; margin-top: .45em; }
+.ln-links a.ln-ref { border-bottom: none; }
+
+/* Graph view */
+.ln-graphpage { height: 100vh; display: flex; flex-direction: column; }
+.ln-graphpage .ln-bar { padding: 10px 16px; gap: 12px; }
+.ln-hint { color: #999; }
+.ln-key { display: inline-flex; align-items: center; gap: 4px; text-transform: capitalize; }
+.ln-key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.k-definition { color: #3d8bd9; } .k-proposition { color: #d9822b; } .k-lemma { color: #9b59b6; }
+.k-theorem { color: #c0392b; } .k-corollary { color: #e67e22; } .k-example { color: #27ae60; } .k-remark { color: #7f8c8d; } .k-mistake { color: #e84393; }
+#ln-graph { flex: 1; width: 100%; cursor: grab; user-select: none; touch-action: none; }
+#ln-graph:active { cursor: grabbing; }
+.ln-g-edge { stroke: #b5b5b5; stroke-width: 1.2; transition: opacity .15s; }
+.ln-g-arrow { fill: #b5b5b5; }
+.ln-g-node { cursor: pointer; transition: opacity .15s; }
+.ln-g-node circle.ln-g-hit { fill: transparent; stroke: none; }
+.ln-g-node circle:not(.ln-g-hit) { stroke: var(--canvas, #fff); stroke-width: 1.5; }
+.ln-g-node text { font: 12px -apple-system, Helvetica, sans-serif; fill: var(--fg, #333); paint-order: stroke;
+  stroke: var(--canvas, #fff); stroke-width: 3px; pointer-events: none; }
+.ln-g-node.focus circle:not(.ln-g-hit) { stroke: #f1c40f; stroke-width: 4; }
+.ln-g-node.focus text { font-weight: 700; }
+.ln-g-node.outside { opacity: .45; }
+.ln-g-hovering .ln-g-node:not(.hl), .ln-g-hovering .ln-g-edge:not(.hl) { opacity: .12; }
+.ln-g-hovering .ln-g-edge.hl { stroke: #888; stroke-width: 2; }
+body:has(.ln-graphpage) { margin: 0; padding: 0; overflow: hidden; }
+
+/* The "graph" link is a button */
+a.ln-graph { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid currentColor; font-weight: 600; text-decoration: none !important; line-height: 1.5; }
+a.ln-graph::before { content: ""; width: 14px; height: 14px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M4 12 8 4 13 10Z'/%3E%3C/g%3E%3Cg fill='black'%3E%3Ccircle cx='4' cy='12' r='2.4'/%3E%3Ccircle cx='8' cy='4' r='2.4'/%3E%3Ccircle cx='13' cy='10' r='2.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+a.ln-graph:hover { background: rgba(42,109,176,.12); }
+.ln-bar a.ln-graph { font-size: 15px; padding: 5px 16px; }
+.ln-bar a.ln-graph::before { width: 17px; height: 17px; }
+
+/* New-card order switch in the chapter-view bar (the deck screen styles it inline) */
+.ln-bar .ln-order { margin: 0; font-size: 13px; color: #888; white-space: nowrap; }
+.ln-order button { margin: 0 2px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #888; background: transparent; color: inherit; font: inherit; }
+.ln-order button.on { background: #2a6db0; border-color: #2a6db0; color: #fff; font-weight: 600; }
+
+/* ☆/★ important: inline in the notes view, floating top right on a reviewed card */
+.ln-star { text-decoration: none; color: #999; }
+.ln-star.on { color: #e0a800; }
+.ln-star-card { position: fixed; top: 4px; right: 46px; font-size: 24px; line-height: 1; z-index: 50; }
+.ln-copy { color: #e0a800; text-decoration: none; }

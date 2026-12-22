@@ -1,0 +1,30 @@
+/* Lecture-note typography. Embedded in the card template CSS by build_deck.py and loaded by the chapter view. */
+.card, .ln-chapter {
+  font-family: "Latin Modern Roman", "CMU Serif", "Computer Modern", Georgia, serif;
+  font-size: 19px; line-height: 1.4; text-align: left;
+}
+.card { max-width: 760px; margin: 0 auto; padding: 0 12px; }
+.ln-label { margin-bottom: .35em; }
+.ln-prompt { margin: .2em 0 .4em; }
+.ln-block { margin: .2em 0 .5em; }
+.kind-Theorem .ln-block, .kind-Proposition .ln-block,
+.kind-Lemma .ln-block, .kind-Corollary .ln-block { font-style: italic; }
+.ln-hd { font-style: normal; }
+.kind-Note .ln-num { display: none; }   /* unnumbered remarks: Number only orders them */
+.ln-proof { margin: .3em 0; display: flow-root; }
+.ln-qed { float: right; padding-left: 1em; }
+.ln-remarks { margin: .3em 0; }
+.ln-dm { text-align: center; margin: .2em 0; }
+.ln ol, .ln ul { margin: .2em 0; padding-left: 1.5em; }
+.ln li { margin: .12em 0; }
+.ln-mynotes { margin-top: .7em; padding: .5em .8em; border-left: 3px solid #c9a227;
+  background: rgba(201,162,39,.09); font-family: -apple-system, Helvetica, sans-serif; font-size: 16px; }
+.ln-mynotes-h { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+  color: #a8871c; margin-bottom: .25em; }
+.ln-src { font-family: -apple-system, Helvetica, sans-serif; font-size: 13px; color: #888; margin-top: .7em; clear: both; }
+.ln-src a, a.ln-ref { color: #2a6db0; text-decoration: none; cursor: pointer; }
+.ln-src a:hover, a.ln-ref:hover { text-decoration: underline; }
+a.ln-ref { font-style: normal; border-bottom: 1px dotted currentColor; }
+.nightMode .ln-src a, .nightMode a.ln-ref, .night_mode .ln-src a, .night_mode a.ln-ref { color: #7fb4ea; }
+.ln-task { font-style: italic; }
+.ln-solution { margin-left: 1em; padding-left: .7em; border-left: 2px solid rgba(128,128,128,.3); }
